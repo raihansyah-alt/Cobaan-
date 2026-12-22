@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f91">
+  <title>Portofolio Muhammad Raihan Syah Al-faridz</title>
+  <meta name="description" content="Portofolio Muhammad Raihan Syah Al-faridz, mahasiswa Bisnis Digital Universitas Kuningan dan pelatih sepak bola.">
+  <meta property="og:title" content="Muhammad Raihan Syah Al-faridz | Portofolio">
+  <meta property="og:description" content="Mahasiswa Bisnis Digital yang tertarik pada digital marketing, analisis data, dan pengembangan komunitas olahraga.">
+  <meta property="og:image" content="assets/foto-profil.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --surface-2: #edf3ff;
+      --text: #13213a;
+      --muted: #647089;
+      --primary: #123f91;
+      --primary-2: #1e5cc1;
+      --accent: #edb647;
+      --line: #dbe4f3;
+      --shadow: 0 18px 50px rgba(27, 59, 112, .12);
+      --radius: 22px;
+      --font-body: "DM Sans", sans-serif;
+      --font-heading: "Manrope", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d1628;
+      --surface: #151f33;
+      --surface-2: #1a2a45;
+      --text: #edf4ff;
+      --muted: #aab6cc;
+      --primary: #78a8ff;
+      --primary-2: #9dc1ff;
+      --accent: #f0c66a;
+      --line: #2a3a55;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .24);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 92% 8%, rgba(30, 92, 193, .09), transparent 22rem),
+        var(--bg);
+      line-height: 1.65;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 88px 0; }
+    .section-kicker {
+      color: var(--primary);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .78rem;
+    }
+    .section-title {
+      margin: 8px 0 30px;
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      line-height: 1.12;
+    }
+
+    /* Navigation */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      letter-spacing: -.03em;
+    }
+    .brand span { color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .theme-toggle, .menu-toggle {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+    .menu-toggle { display: none; }
+
+    /* Hero */
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: center;
+      padding: 56px 0 72px;
+    }
+    .hero-grid {
+      display: grid;
+      gap: 44px;
+      align-items: center;
+    }
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 8px 13px;
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 700;
+    }
+    .availability::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #31b77a;
+      box-shadow: 0 0 0 5px rgba(49,183,122,.12);
+    }
+    .hero h1 {
+      margin: 20px 0 12px;
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 10vw, 5.8rem);
+      line-height: .98;
+      letter-spacing: -.065em;
+    }
+    .hero h1 span { color: var(--primary); }
+    .headline {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 12px;
+      padding: 11px 18px;
+      text-decoration: none;
+      font-weight: 800;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+    [data-theme="dark"] .button { color: #091426; }
+    .button.secondary { background: var(--surface); color: var(--text); border-color: var(--line); }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .social-row a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+    }
+    .portrait-shell {
+      position: relative;
+      width: min(78vw, 390px);
+      aspect-ratio: 4 / 5;
+      margin-inline: auto;
+    }
+    .portrait-shell::before {
+      content: "";
+      position: absolute;
+      inset: 22px -18px -18px 18px;
+      border: 2px solid var(--accent);
+      border-radius: 32% 32% 18px 18px;
+      z-index: -1;
+    }
+    .portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 28%;
+      border-radius: 32% 32% 18px 18px;
+      box-shadow: var(--shadow);
+      background: linear-gradient(135deg, var(--primary), var(--surface-2));
+    }
+    .portrait-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      border-radius: 32% 32% 18px 18px;
+      background: var(--primary);
+      color: white;
+      font: 800 5rem var(--font-heading);
+      box-shadow: var(--shadow);
+    }
+
+    /* Cards and grids */
+    .about-grid { display: grid; gap: 24px; }
+    .about-copy {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--muted);
+    }
+    .info-card, .skill-card, .project-card, .timeline-item, .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(27, 59, 112, .05);
+    }
+    .info-card { padding: 26px; }
+    .info-card dl { margin: 0; }
+    .info-card div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .info-card div:last-child { border: 0; }
+    .info-card dt { color: var(--muted); font-size: .85rem; }
+    .info-card dd { margin: 0; font-weight: 700; }
+    .skill-grid { display: grid; gap: 14px; }
+    .skill-card { padding: 20px; }
+    .skill-card h3 { margin: 0 0 16px; font-family: var(--font-heading); font-size: 1rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--primary);
+      padding: 8px 12px;
+      font-size: .86rem;
+      font-weight: 700;
+    }
+    .skill-level { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 9px 0; }
+    .skill-level span:last-child { color: var(--muted); font-size: .78rem; }
+    .progress { height: 7px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+    .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-2)); border-radius: inherit; }
+
+    .project-grid { display: grid; gap: 18px; }
+    .project-card { padding: 24px; overflow: hidden; }
+    .project-status { color: var(--primary); font-weight: 800; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+    .project-card h3 { margin: 8px 0; font-family: var(--font-heading); }
+    .project-card p { color: var(--muted); }
+    .placeholder-label { display: inline-block; margin-top: 6px; color: var(--muted); font-size: .82rem; }
+
+    .timeline { display: grid; gap: 14px; }
+    .timeline-item { padding: 24px; border-left: 4px solid var(--primary); }
+    .timeline-item h3 { margin: 0; font-family: var(--font-heading); }
+    .timeline-meta { color: var(--primary); font-weight: 700; font-size: .88rem; }
+    .timeline-item ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); }
+
+    .cert-grid { display: grid; gap: 14px; }
+    .cert-card { padding: 20px; }
+    .cert-card h3 { margin: 0 0 4px; font-family: var(--font-heading); font-size: 1.05rem; }
+    .cert-card p { margin: 0; color: var(--muted); }
+
+    .contact {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      text-align: center;
+    }
+    .contact-inner { max-width: 760px; margin-inline: auto; }
+    .contact h2 { font-family: var(--font-heading); font-size: clamp(2rem, 7vw, 4rem); line-height: 1.05; margin: 10px 0 18px; }
+    .contact p { color: var(--muted); }
+    footer { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: .86rem; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (min-width: 768px) {
+      .hero-grid { grid-template-columns: 1.12fr .88fr; }
+      .about-grid { grid-template-columns: 1.35fr .65fr; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .cert-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1280px) {
+      .hero { min-height: 690px; }
+      .skill-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 767px) {
+      .container { width: min(100% - 32px, 1120px); }
+      .section { padding: 68px 0; }
+      .menu-toggle { display: inline-grid; }
+      .nav-links {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 64px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px; }
+      .nav-links .theme-toggle { align-self: flex-start; margin: 6px; }
+      .hero { align-items: start; }
+      .hero h1 { max-width: 600px; }
+      .portrait-shell { width: min(82vw, 340px); }
+      .portrait-shell::before { inset: 16px -10px -10px 10px; }
+      footer { text-align: center; flex-direction: column; justify-content: center; padding: 20px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="nav-wrap">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#beranda" aria-label="Kembali ke beranda">Faridz<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Buka menu">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#skill">Skill</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#kontak">Kontak</a>
+        <button class="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div>
+          <div class="availability">Tersedia untuk freelance & kolaborasi</div>
+          <h1>Halo, saya <span>Faridz.</span></h1>
+          <p class="headline">Mahasiswa Bisnis Digital yang bersemangat pada digital marketing, analisis data, dan pengembangan potensi olahraga.</p>
+          <div class="hero-actions">
+            <a class="button" href="#kontak">Hubungi Saya</a>
+            <a class="button secondary" href="https://wa.me/6283869262027" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          <div class="social-row" aria-label="Tautan sosial">
+            <a href="https://github.com/raihansyah-alt" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://instagram.com/raihanfrdz21" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+        <div class="portrait-shell" aria-label="Foto profil Muhammad Raihan Syah Al-faridz">
+          <img class="portrait" src="assets/foto-profil.jpg" alt="Foto Muhammad Raihan Syah Al-faridz" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+          <div class="portrait-fallback" role="img" aria-label="Inisial MRS">MRS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="tentang">
+      <div class="container">
+        <span class="section-kicker">Tentang Saya</span>
+        <h2 class="section-title">Belajar, berproses, dan membangun.</h2>
+        <div class="about-grid reveal">
+          <p class="about-copy">Saya adalah Muhammad Raihan Syah Al-faridz, mahasiswa semester 3 jurusan Bisnis Digital di Universitas Kuningan. Saya menguasai pengoperasian laptop melalui Microsoft Word, Excel, dan Canva pada tingkat menengah. Di luar dunia akademik, saya aktif di bidang sepak bola dan futsal serta memiliki lisensi D Diploma Kepelatihan Sepak Bola. Saya pernah menjabat sebagai ketua ekstrakurikuler futsal SMA Negeri 3 Kuningan. Saat ini saya mengejar cita-cita menjadi seorang pengusaha yang sukses, sambil tetap menjalani kegiatan pengembangan diri dengan tenang—karena saya tidak terlalu menyukai keramaian.</p>
+          <aside class="info-card" aria-label="Informasi singkat">
+            <dl>
+              <div><dt>Lokasi</dt><dd>Kuningan, Jawa Barat</dd></div>
+              <div><dt>Program</dt><dd>Bisnis Digital</dd></div>
+              <div><dt>Status</dt><dd>Mahasiswa Semester 3</dd></div>
+              <div><dt>Minat</dt><dd>Olahraga & Bisnis</dd></div>
+              <div><dt>Email</dt><dd>raihanfaridz11@gamil.com</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skill">
+      <div class="container">
+        <span class="section-kicker">Kemampuan</span>
+        <h2 class="section-title">Skill & minat utama</h2>
+        <div class="skill-grid reveal">
+          <article class="skill-card">
+            <h3>Hard Skill</h3>
+            <div class="skill-level"><span>Microsoft Word</span><span>Menengah</span></div>
+            <div class="progress"><i style="width:70%"></i></div>
+            <div class="skill-level"><span>Microsoft Excel</span><span>Menengah</span></div>
+            <div class="progress"><i style="width:70%"></i></div>
+            <div class="skill-level"><span>Canva</span><span>Menengah</span></div>
+            <div class="progress"><i style="width:70%"></i></div>
+          </article>
+          <article class="skill-card">
+            <h3>Olahraga</h3>
+            <div class="tag-list">
+              <span class="tag">Sepak Bola</span>
+              <span class="tag">Futsal</span>
+              <span class="tag">Pelatihan D Diploma</span>
+              <span class="tag">Manajemen Tim</span>
+            </div>
+          </article>
+          <article class="skill-card">
+            <h3>Soft Skill</h3>
+            <div class="tag-list">
+              <span class="tag">Kepemimpinan</span>
+              <span class="tag">Kerja Tim</span>
+              <span class="tag">Disiplin</span>
+              <span class="tag">Mandiri</span>
+            </div>
+          </article>
+          <article class="skill-card">
+            <h3>Bahasa</h3>
+            <div class="skill-level"><span>Bahasa Indonesia</span><span>Aktif</span></div>
+            <div class="progress"><i style="width:100%"></i></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="pendidikan">
+      <div class="container">
+        <span class="section-kicker">Pendidikan</span>
+        <h2 class="section-title">Jejak akademik</h2>
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <h3>Universitas Kuningan</h3>
+            <div class="timeline-meta">Bisnis Digital · 2025–2026 · IPK 3,8</div>
+            <ul>
+              <li>Anggota aktif Himpunan Mahasiswa Bisnis Digital.</li>
+            </ul>
+          </article>
+          <article class="timeline-item">
+            <h3>SMA Negeri 3 Kuningan</h3>
+            <div class="timeline-meta">Pendidikan menengah atas</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="proyek">
+      <div class="container">
+        <span class="section-kicker">Portofolio</span>
+        <h2 class="section-title">Proyek & karya</h2>
+        <div class="project-grid reveal">
+          <article class="project-card">
+            <span class="project-status">Proyek 1</span>
+            <h3>ISI DI SINI</h3>
+            <p>Tambahkan judul, deskripsi, peran, tools, dan hasil proyek yang pernah dikerjakan.</p>
+            <span class="placeholder-label">assets/proyek1.jpg</span>
+          </article>
+          <article class="project-card">
+            <span class="project-status">Proyek 2</span>
+            <h3>ISI DI SINI</h3>
+            <p>Tambahkan proyek akademik, karya desain Canva, atau kegiatan usaha yang relevan.</p>
+            <span class="placeholder-label">assets/proyek2.jpg</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="pengalaman">
+      <div class="container">
+        <span class="section-kicker">Pengalaman</span>
+        <h2 class="section-title">Peran & kontribusi</h2>
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <h3>Ketua Ekstrakurikuler Futsal</h3>
+            <div class="timeline-meta">SMA Negeri 3 Kuningan · Periode kepengurusan</div>
+            <ul>
+              <li>Mengkoordinasikan kegiatan latihan dan kebersamaan anggota tim.</li>
+              <li>Membantu meningkatkan disiplin, kerja sama, dan kepemimpinan tim.</li>
+            </ul>
+          </article>
+          <article class="timeline-item">
+            <h3>Pelatih Sepak Bola SSB Turangga Sakti Kuningan</h3>
+            <div class="timeline-meta">Saat ini</div>
+            <ul>
+              <li>Membimbing latihan dan perkembangan pemain muda.</li>
+              <li>Menerapkan pembelajaran sepak bola secara terstruktur dan disiplin.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section class="section" id="sertifikat">
+      <div class="container">
+        <span class="section-kicker">Sertifikat & Prestasi</span>
+        <h2 class="section-title">Kredibilitas</h2>
+        <div class="cert-grid reveal">
+          <article class="cert-card">
+            <h3>Lisensi D Diploma Kepelatihan Sepak Bola</h3>
+            <p>Sertifikat kepelatihan sepak bola · Link bukti: ISI DI SINI</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="kontak">
+      <div class="container contact-inner reveal">
+        <span class="section-kicker">Kontak</span>
+        <h2>Ayo terhubung.</h2>
+        <p>Tertarik berdiskusi tentang bisnis digital, olahraga, atau peluang kolaborasi?</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a class="button" href="mailto:raihanfaridz11@gamil.com">Kirim Email</a>
+          <a class="button secondary" href="https://wa.me/6283869262027" target="_blank" rel="noopener">Chat WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© <span id="year"></span> Muhammad Raihan Syah Al-faridz</span>
+    <a href="#beranda">Kembali ke atas ↑</a>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.querySelector(".theme-toggle");
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) root.dataset.theme = savedTheme;
+
+    themeButton.addEventListener("click", () => {
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = nextTheme;
+      localStorage.setItem("theme", nextTheme);
+    });
+
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+  </script>
+</body>
+</html>
